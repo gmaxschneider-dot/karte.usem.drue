@@ -5,7 +5,6 @@ Die Karten stammen von meinem namensgleichen Instagram Account: https://www.inst
 
 ## Features
 * **Architektonisches Design:** Klarer Fokus auf den Inhalt durch den Einsatz der Schriftart Space Grotesk und grosszügigen Weissraum.
-* **Light und Dark Mode:** Automatische Anpassung an die Systempräferenz des Nutzers via CSS.
 * **Touch-fähige Karussells:** Performante JavaScript Logik für Swipe Gesten auf mobilen Geräten und Klick Navigation am Desktop.
 * **Zero Dependencies:** Gebaut mit reinem HTML5, CSS3 und Vanilla JavaScript.
 
