@@ -1,231 +1,124 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de-CH">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KARTE.USEM.DRUE | Urbane Kartografie & GIS-Datenanalyse Zürich</title>
-    <meta name="description" content="Visualisierung raumbezogener Daten aus Zürich Wiedikon. Digitale Kartografie, QGIS-Projekte und urbane Analysen zur Stadtentwicklung.">
-    <link rel="canonical" href="https://deine-website.ch/">
-    <meta name="robots" content="index, follow">
-    <meta property="og:title" content="KARTE.USEM.DRUE | Urbane Kartografie">
-    <meta property="og:description" content="Architektonische Kartografie und urbane Daten aus Zürich.">
-    <meta property="og:image" content="https://deine-website.ch/images/og-preview.jpg">
-    <meta property="og:type" content="website">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>karte.usem.drue | Karten aus Zürich Wiedikon</title>
+<meta name="description" content="Karten aus Zürich Wiedikon von Max Schneider: Kirschblüten, Notwasserbrunnen, Tempo 30, Hochhäuser und ÖV-Güteklassen, gezeichnet aus offenen Daten der Stadt Zürich.">
+<link rel="canonical" href="https://karte-usem-drue.ch/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_CH">
+<meta property="og:url" content="https://karte-usem-drue.ch/">
+<meta property="og:title" content="karte.usem.drue">
+<meta property="og:description" content="Karten aus Zürich Wiedikon von Max Schneider: Kirschblüten, Notwasserbrunnen, Tempo 30, Hochhäuser und ÖV-Güteklassen, gezeichnet aus offenen Daten der Stadt Zürich.">
+<meta property="og:image" content="https://karte-usem-drue.ch/images/vorschau.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f8f7f5">
+<script>
+/* Intro einmal pro Besuch. index.html#intro zeigt es immer. */
+(function(){var h=document.documentElement,seen;try{seen=sessionStorage.getItem('intro')}catch(e){}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+if(!seen||location.hash==='#intro')h.classList.add('intro','big')})()
+</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/big-shoulders-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header class="site-header">
-        <div class="header-top">
-            <h1>KARTE.USEM.DRUE</h1>
-            <a class="instagram-link" href="https://www.instagram.com/karte.usem.drue/" target="_blank" rel="noopener noreferrer" aria-label="Instagram-Konto von KARTE.USEM.DRUE">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <rect x="3" y="3" width="18" height="18" rx="5" ry="5"></rect>
-                    <circle cx="12" cy="12" r="4.5"></circle>
-                    <circle cx="17.5" cy="6.5" r="1"></circle>
-                </svg>
-            </a>
-        </div>
-        <p>Visualisierung raumbezogener urbaner Daten durch klare, architektonische Kartografie. <br> Die Arbeiten strukturieren komplexe geografische Informationen in greifbare, reduzierte Layouts. Hierbei handelt es sich um eine Auswahl von Projekten, zum namensgleichen <a href="https://www.instagram.com/karte.usem.drue/" target="_blank" rel="noopener noreferrer">Instagram-Account</a>.</p>
-    </header>
+<main>
+<section class="hero snap" id="start">
+  <svg class="kreis" viewBox="0 0 494 728" role="img" aria-label="Umriss des Zürcher Kreis 3"><path d="M217 0L231 2L284 37L294 49L302 49L310 53L344 77L357 85L363 87L367 91L374 91L396 99L404 113L449 158L471 185L475 184L478 188L491 191L494 197L494 200L456 237L449 246L440 264L436 279L435 301L436 311L441 340L453 390L457 451L454 457L446 465L436 471L386 491L375 497L368 505L362 518L363 535L384 591L385 598L367 613L360 614L355 613L350 615L345 615L342 612L335 609L327 609L323 607L301 607L296 605L288 605L268 620L261 623L251 633L246 635L227 657L225 665L225 666L222 672L216 676L216 686L213 698L212 701L207 706L210 726L208 728L205 727L204 721L201 716L186 700L180 690L170 678L165 663L162 644L156 636L150 632L150 618L159 612L162 608L163 597L158 586L152 581L144 567L140 563L134 559L130 559L127 556L127 552L122 545L103 535L95 516L87 512L82 502L82 498L80 496L71 497L65 491L61 484L50 474L37 472L38 463L41 458L40 452L35 446L32 445L16 430L12 420L11 393L7 384L0 377L1 370L47 308L53 307L67 301L87 288L118 275L119 264L117 261L117 254L118 249L129 222L128 218L122 217L123 212L136 199L168 181L182 168L213 120L204 104L171 61L168 59L168 57L170 52L180 39L216 1Z"/></svg>
+  <div class="cover"></div>
+  <h1 class="stair disp" aria-label="karte usem drue"><span>karte</span><span><i class="dot">.</i>usem</span><span><i class="dot">.</i>drue</span></h1>
+  <div class="intro-text">
+    <p>karte.usem.drue zeigt Wiedikon in einzelnen Themen: Bäume, Brunnen, Tempo, Hochhäuser, ÖV. Freie kartografische Arbeiten von Max Schneider, gezeichnet aus offenen Daten der Stadt Zürich.</p>
+    <a class="go" href="#kirschblueten">Zu den Karten <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a>
+  </div>
+</section>
 
-    <main>
-<!-- Projekt 1 -->
-<article class="project">
-    <div class="carousel">
-        <div class="carousel-track">
-            <img src="images/kirschblueten1.png" alt="Kirschblüten Slide 1" loading="lazy">
-            <img src="images/kirschblueten2.png" alt="Kirschblüten Slide 2" loading="lazy">
-            <img src="images/kirschblueten3.png" alt="Kirschblüten Slide 3" loading="lazy">
-            <img src="images/kirschblueten4.png" alt="Kirschblüten Slide 4" loading="lazy">
-        </div>
-        <button class="carousel-btn prev" aria-label="Vorheriges Bild">❮</button>
-        <button class="carousel-btn next" aria-label="Nächstes Bild">❯</button>
-        <div class="carousel-dots">
-            <span class="dot active"></span>
-            <span class="dot"></span>
-            <span class="dot"></span>
-            <span class="dot"></span>
-        </div>
+<section class="map snap" id="kirschblueten" aria-labelledby="t-kirschblueten">
+  <div class="plate" tabindex="0" role="group" aria-label="Bilder zu Kirschblüten, vier Ansichten. Eingabetaste vergrössert"><img src="images/kirschblueten1-1600.webp" srcset="images/kirschblueten1-800.webp 800w, images/kirschblueten1-1600.webp 1600w" sizes="(max-width: 899px) 100vw, 46vw" width="1600" height="2000" alt="Karte: Kirschblüten in Wiedikon, Übersicht"><img src="images/kirschblueten2-1600.webp" srcset="images/kirschblueten2-800.webp 800w, images/kirschblueten2-1600.webp 1600w" sizes="(max-width: 899px) 100vw, 46vw" width="1600" height="2000" alt="Kirschblüten in Wiedikon, Ausschnitt West"><img src="images/kirschblueten3-1600.webp" srcset="images/kirschblueten3-800.webp 800w, images/kirschblueten3-1600.webp 1600w" sizes="(max-width: 899px) 100vw, 46vw" width="1600" height="2000" alt="Kirschblüten in Wiedikon, Ausschnitt Ost"><img src="images/kirschblueten4-1600.webp" srcset="images/kirschblueten4-800.webp 800w, images/kirschblueten4-1600.webp 1600w" sizes="(max-width: 899px) 100vw, 46vw" width="1600" height="2000" alt="Kirschblüten in der ganzen Stadt Zürich"></div>
+  <div class="ctrl"><button data-d="-1" aria-label="Vorheriges Bild"><svg viewBox="0 0 24 24"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button><button data-d="1" aria-label="Nächstes Bild"><svg viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button></div>
+  <button class="close" aria-label="Karte schliessen"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <div class="text">
+    <div class="fig" aria-hidden="true"><span>877</span></div>
+    <div class="cols">
+      <p class="cap"><span class="sr">877 </span>Prunus-Bäume stehen im Kreis 3</p>
+      <div><h2 id="t-kirschblueten">Kirschblüten in Wiedikon</h2>
+      <div class="body"><p>Zürich blüht und Wiedikon ist mittendrin!</p><p>Jedes Jahr im März und April verwandelt die Gattung Prunus Strassen und Parks in rosa Blütenmeer. Im städtischen Baumkataster sind für den Kreis 3 insgesamt 877 Prunus-Bäume erfasst. Stadtweit sind es 6'797, damit stellt Wiedikon rund 13% aller Kirschbäume der Stadt.</p><p>Die Blütezeit der Japanischen Zierkirsche beginnt bereits ab März und gehört damit zu den frühesten Frühlingsboten im Strassenraum. Die Bäume stehen im öffentlichen Raum und werden von Grün Stadt Zürich gepflegt und regelmässig kontrolliert.</p></div></div>
     </div>
-<div class="project-info">
-    <h2>Kirschblüten in Wiedikon</h2>
-    <p class="methodology">Methodik: QGIS, Adobe InDesign</p>
-    <p>Zürich blüht und Wiedikon ist mittendrin!</p>
-    <td>&nbsp;</td>
-    <p>Jedes Jahr im März und April verwandelt die Gattung Prunus Strassen und Parks in rosa Blütenmeer. Im städtischen Baumkataster sind für den Kreis 3 insgesamt 877 Prunus-Bäume erfasst. Stadtweit sind es 6'797, damit stellt Wiedikon rund 13% aller Kirschbäume der Stadt.</p>
-    <p>Die Blütezeit der Japanischen Zierkirsche beginnt bereits ab März und gehört damit zu den frühesten Frühlingsboten im Strassenraum. Die Bäume stehen im öffentlichen Raum und werden von Grün Stadt Zürich gepflegt und regelmässig kontrolliert.</p>
-    <td>&nbsp;</td>
-    <p><strong>Datenquelle:</strong> Baumkataster, Open Data Stadt Zürich, Stand 2025</p>
-    
-    <p><strong>Kartenbasis:</strong> © OpenStreetMap</p>
-</div>
-</article>
-
-<!-- Projekt 2 -->
-<article class="project">
-    <div class="carousel">
-        <div class="carousel-track">
-            <img src="images/notwasser1.png" alt="Notwasserbrunnen Slide 1" loading="lazy">
-            <img src="images/notwasser2.png" alt="Notwasserbrunnen Slide 2" loading="lazy">
-            <img src="images/notwasser3.png" alt="Notwasserbrunnen Slide 3" loading="lazy">
-            <img src="images/notwasser4.png" alt="Notwasserbrunnen Slide 4" loading="lazy">
-        </div>
-        <button class="carousel-btn prev" aria-label="Vorheriges Bild">❮</button>
-        <button class="carousel-btn next" aria-label="Nächstes Bild">❯</button>
-        <div class="carousel-dots">
-            <span class="dot active"></span>
-            <span class="dot"></span>
-            <span class="dot"></span>
-            <span class="dot"></span>
-        </div>
+    <dl><dt>Methodik</dt><dd>QGIS, Adobe InDesign</dd><dt>Daten</dt><dd>Baumkataster, Open Data Stadt Zürich, Stand 2025</dd><dt>Karte</dt><dd>© OpenStreetMap</dd></dl>
+  </div>
+</section>
+<section class="map snap" id="notwasser" aria-labelledby="t-notwasser">
+  <div class="plate" tabindex="0" role="group" aria-label="Bilder zu Notwasserbrunnen, vier Ansichten. Eingabetaste vergrössert"><img src="images/notwasser1-1600.webp" srcset="images/notwasser1-800.webp 800w, images/notwasser1-1600.webp 1600w" sizes="(max-width: 899px) 100vw, 46vw" width="1600" height="2000" alt="Karte: Notwasserbrunnen in Wiedikon, Übersicht" loading=lazy><img src="images/notwasser2-1600.webp" srcset="images/notwasser2-800.webp 800w, images/notwasser2-1600.webp 1600w" sizes="(max-width: 899px) 100vw, 46vw" width="1600" height="2000" alt="Notwasserbrunnen in Wiedikon, Ausschnitt West" loading=lazy><img src="images/notwasser3-1600.webp" srcset="images/notwasser3-800.webp 800w, images/notwasser3-1600.webp 1600w" sizes="(max-width: 899px) 100vw, 46vw" width="1600" height="2000" alt="Notwasserbrunnen in Wiedikon, Ausschnitt Ost" loading=lazy><img src="images/notwasser4-1600.webp" srcset="images/notwasser4-800.webp 800w, images/notwasser4-1600.webp 1600w" sizes="(max-width: 899px) 100vw, 46vw" width="1600" height="2000" alt="Notwasserbrunnen in der ganzen Stadt Zürich" loading=lazy></div>
+  <div class="ctrl"><button data-d="-1" aria-label="Vorheriges Bild"><svg viewBox="0 0 24 24"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button><button data-d="1" aria-label="Nächstes Bild"><svg viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button></div>
+  <button class="close" aria-label="Karte schliessen"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <div class="text">
+    <div class="fig" aria-hidden="true"><span>7</span></div>
+    <div class="cols">
+      <p class="cap"><span class="sr">7 </span>von 87 Brunnen stehen im Kreis 3</p>
+      <div><h2 id="t-notwasser">Notwasserbrunnen in Wiedikon</h2>
+      <div class="body"><p>Zürich hat ein geheimes Trinkwassernetz und Wiedikon ist Teil davon.</p><p>Über die ganze Stadt verteilt stehen 87 Notwasserbrunnen, betrieben von der Wasserversorgung Zürich. Im Kreis 3 (Wiedikon) befinden sich davon 7 Brunnen dezent im Strassenraum platziert, aber lebenswichtig.</p><p>Die Brunnen wurden ab den 1970er-Jahren installiert und sind für den Krisenfall konzipiert: Bei einem grossen Stromausfall oder einer Störung im normalen Leitungsnetz sichern sie die Trinkwasserversorgung der Bevölkerung. Die markanten Skulpturen aus Bronzeguss stammen zum Grossteil vom Architekten und Bildhauer Alf Aebersold und sind damit auch kleine Kunstwerke im öffentlichen Raum.</p></div></div>
     </div>
-    <div class="project-info">
-        <h2>Notwasserbrunnen in Wiedikon</h2>
-        <p class="methodology">Methodik: QGIS, Adobe InDesign</p>
-
-<p>Zürich hat ein geheimes Trinkwassernetz und Wiedikon ist Teil davon.</p>
-<td>&nbsp;</td>
-<p>Über die ganze Stadt verteilt stehen 87 Notwasserbrunnen, betrieben von der Wasserversorgung Zürich. Im Kreis 3 (Wiedikon) befinden sich davon 7 Brunnen dezent im Strassenraum platziert, aber lebenswichtig.</p>
-<p>Die Brunnen wurden ab den 1970er-Jahren installiert und sind für den Krisenfall konzipiert: Bei einem grossen Stromausfall oder einer Störung im normalen Leitungsnetz sichern sie die Trinkwasserversorgung der Bevölkerung. Die markanten Skulpturen aus Bronzeguss stammen zum Grossteil vom Architekten und Bildhauer Alf Aebersold und sind damit auch kleine Kunstwerke im öffentlichen Raum.</p>
-<td>&nbsp;</td>
-<p><strong>Datenquelle:</strong> Brunnen, Open Data Stadt Zürich, Stand 2026</p>
-<p><strong>Kartenbasis:</strong> © OpenStreetMap</p>
-<p><strong>Bild:</strong> wohnrevue.ch</p>
+    <dl><dt>Methodik</dt><dd>QGIS, Adobe InDesign</dd><dt>Daten</dt><dd>Brunnen, Open Data Stadt Zürich, Stand 2026</dd><dt>Karte</dt><dd>© OpenStreetMap</dd><dt>Bild</dt><dd>wohnrevue.ch</dd></dl>
+  </div>
+</section>
+<section class="map snap" id="tempo30" aria-labelledby="t-tempo30">
+  <div class="plate" tabindex="0" role="group" aria-label="Bilder zu Tempo-30-Zonen, vier Ansichten. Eingabetaste vergrössert"><img src="images/tempo301-1600.webp" srcset="images/tempo301-800.webp 800w, images/tempo301-1600.webp 1600w" sizes="(max-width: 899px) 100vw, 46vw" width="1600" height="2000" alt="Karte: Tempo-30-Zonen in Wiedikon, Übersicht" loading=lazy><img src="images/tempo302-1600.webp" srcset="images/tempo302-800.webp 800w, images/tempo302-1600.webp 1600w" sizes="(max-width: 899px) 100vw, 46vw" width="1600" height="2000" alt="Tempo-30-Zonen in Wiedikon, Ausschnitt West" loading=lazy><img src="images/tempo303-1600.webp" srcset="images/tempo303-800.webp 800w, images/tempo303-1600.webp 1600w" sizes="(max-width: 899px) 100vw, 46vw" width="1600" height="2000" alt="Tempo-30-Zonen in Wiedikon, Ausschnitt Ost" loading=lazy><img src="images/tempo304-1600.webp" srcset="images/tempo304-800.webp 800w, images/tempo304-1600.webp 1600w" sizes="(max-width: 899px) 100vw, 46vw" width="1600" height="2000" alt="Tempo-30-Zonen in der ganzen Stadt Zürich" loading=lazy></div>
+  <div class="ctrl"><button data-d="-1" aria-label="Vorheriges Bild"><svg viewBox="0 0 24 24"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button><button data-d="1" aria-label="Nächstes Bild"><svg viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button></div>
+  <button class="close" aria-label="Karte schliessen"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <div class="text">
+    <div class="fig" aria-hidden="true"><span>30</span></div>
+    <div class="cols">
+      <p class="cap"><span class="sr">30 </span>km/h auf einem Grossteil der Strassen</p>
+      <div><h2 id="t-tempo30">Tempo-30-Zonen in Wiedikon</h2>
+      <div class="body"><p>Tempo-30 und Begegnungszonen in Wiedikon sind kein Zufall, sondern Stadtplanung!</p><p>Im Kreis 3 gilt auf einem Grossteil des Strassennetzes Tempo 30. Dazu kommen mehrere Begegnungszonen, in denen Fussgängerinnen und Fussgänger die Fahrbahn mitbenutzen dürfen und Fahrzeuge maximal 20 km/h fahren. Beide Massnahmen sind Teil der städtischen Verkehrspolitik, die den Fuss- und Veloverkehr gezielt fördert.</p><p>Die Daten der Stadt Zürich zeigen: Die signalisierten Geschwindigkeiten in Wiedikon sind kleinteilig geregelt, je nach Strassentyp und Nutzung unterschiedlich. Schulwege, Quartierstrassen und Einkaufsachsen folgen eigenen Regeln.</p></div></div>
     </div>
-</article>
-        
-<!-- Projekt 3 -->
-<article class="project">
-    <div class="carousel">
-        <div class="carousel-track">
-            <img src="images/tempo301.png" alt="Tempo 30 Slide 1" loading="lazy">
-            <img src="images/tempo302.png" alt="Tempo 30 Slide 2" loading="lazy">
-            <img src="images/tempo303.png" alt="Tempo 30 Slide 3" loading="lazy">
-            <img src="images/tempo304.png" alt="Tempo 30 Slide 4" loading="lazy">
-        </div>
-        <button class="carousel-btn prev" aria-label="Vorheriges Bild">❮</button>
-        <button class="carousel-btn next" aria-label="Nächstes Bild">❯</button>
-        <div class="carousel-dots">
-            <span class="dot active"></span>
-            <span class="dot"></span>
-            <span class="dot"></span>
-            <span class="dot"></span>
-        </div>
+    <dl><dt>Methodik</dt><dd>QGIS, Adobe InDesign</dd><dt>Daten</dt><dd>Signalisierte Geschwindigkeiten, Open Data Stadt Zürich, Stand 2026</dd><dt>Karte</dt><dd>© OpenStreetMap</dd><dt>Bild</dt><dd>Tages-Anzeiger</dd></dl>
+  </div>
+</section>
+<section class="map snap" id="hochhaeuser" aria-labelledby="t-hochhaeuser">
+  <div class="plate" tabindex="0" role="group" aria-label="Bilder zu Hochhäuser, vier Ansichten. Eingabetaste vergrössert"><img src="images/hochhaeuser1-1600.webp" srcset="images/hochhaeuser1-800.webp 800w, images/hochhaeuser1-1600.webp 1600w" sizes="(max-width: 899px) 100vw, 46vw" width="1600" height="2000" alt="Karte: Hochhäuser in Wiedikon, Übersicht" loading=lazy><img src="images/hochhaeuser2-1600.webp" srcset="images/hochhaeuser2-800.webp 800w, images/hochhaeuser2-1600.webp 1600w" sizes="(max-width: 899px) 100vw, 46vw" width="1600" height="2000" alt="Hochhäuser in Wiedikon, Ausschnitt West" loading=lazy><img src="images/hochhaeuser3-1600.webp" srcset="images/hochhaeuser3-800.webp 800w, images/hochhaeuser3-1600.webp 1600w" sizes="(max-width: 899px) 100vw, 46vw" width="1600" height="2000" alt="Hochhäuser in Wiedikon, Ausschnitt Ost" loading=lazy><img src="images/hochhaeuser4-1600.webp" srcset="images/hochhaeuser4-800.webp 800w, images/hochhaeuser4-1600.webp 1600w" sizes="(max-width: 899px) 100vw, 46vw" width="1600" height="2000" alt="Hochhäuser in der ganzen Stadt Zürich" loading=lazy></div>
+  <div class="ctrl"><button data-d="-1" aria-label="Vorheriges Bild"><svg viewBox="0 0 24 24"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button><button data-d="1" aria-label="Nächstes Bild"><svg viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button></div>
+  <button class="close" aria-label="Karte schliessen"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <div class="text">
+    <div class="fig" aria-hidden="true"><span>25</span></div>
+    <div class="cols">
+      <p class="cap"><span class="sr">25 </span>Meter hoch, ab hier gilt es als Hochhaus</p>
+      <div><h2 id="t-hochhaeuser">Hochhäuser in Wiedikon</h2>
+      <div class="body"><p>Wiedikon wächst in den Himmel. Nötige Verdichtung oder ein weiterer Push für die Gentrifizierung?</p><p>Sobald ein Gebäude die 25-Meter-Marke erreicht, gilt es gemäss dem Zürcher Planungs- und Baugesetz (PBG) offiziell als Hochhaus. Auf dieser Karte sind genau diese Bauten im Kreis 3 markiert. Klassische Kirchtürme, die diese Höhe oft problemlos erreichen, wurden dabei bewusst weggelassen.</p><p>Raumplanerisch gesehen haben solche Projekte einen klaren Nutzen: Sie treiben die Verdichtung nach innen voran und schaffen dringend benötigten Raum in einer Stadt, die ohnehin unter akuter Wohnungsnot leidet. Doch die Sache hat einen Haken. Die wuchtigen Bauten werfen nicht nur lange Schatten auf die angrenzenden Strassen und verändern das gewohnte Quartierbild, sie befeuern auch die Gentrifizierung in Zürich. Das führt oft dazu, dass die alteingesessene Quartierbevölkerung verdrängt wird und Platz für wohlhabendere Schichten machen muss.</p></div></div>
     </div>
-    <div class="project-info">
-        <h2>Tempo-30-Zonen in Wiedikon</h2>
-        <p class="methodology">Methodik: QGIS, Adobe InDesign</p>
-
-
-<p>Tempo-30 und Begegnungszonen in Wiedikon sind kein Zufall, sondern Stadtplanung!</p>
-<td>&nbsp;</td>
-<p>Im Kreis 3 gilt auf einem Grossteil des Strassennetzes Tempo 30. Dazu kommen mehrere Begegnungszonen, in denen Fussgängerinnen und Fussgänger die Fahrbahn mitbenutzen dürfen und Fahrzeuge maximal 20 km/h fahren. Beide Massnahmen sind Teil der städtischen Verkehrspolitik, die den Fuss- und Veloverkehr gezielt fördert. </p>
-<p>Die Daten der Stadt Zürich zeigen: Die signalisierten Geschwindigkeiten in Wiedikon sind kleinteilig geregelt, je nach Strassentyp und Nutzung unterschiedlich. Schulwege, Quartierstrassen und Einkaufsachsen folgen eigenen Regeln.</p>
-<td>&nbsp;</td>
-<p><strong>Datenquelle:</strong> Signalisierte Geschwindigkeiten, Open Data Stadt Zürich, Stand 2026</p>
-<p><strong>Kartenbasis:</strong> © OpenStreetMap</p>
-<p><strong>Bild:</strong> Tages-Anzeiger</p>
+    <dl><dt>Methodik</dt><dd>QGIS, Adobe InDesign</dd><dt>Daten</dt><dd>Hochhäuser, Open Data Stadt Zürich, Stand: 2026</dd><dt>Karte</dt><dd>© OpenStreetMap</dd><dt>Bild</dt><dd>Loeliger Strub Architektur</dd></dl>
+  </div>
+</section>
+<section class="map snap" id="oev" aria-labelledby="t-oev">
+  <div class="plate" tabindex="0" role="group" aria-label="Bilder zu ÖV-Güteklassen, vier Ansichten. Eingabetaste vergrössert"><img src="images/oev1-1600.webp" srcset="images/oev1-800.webp 800w, images/oev1-1600.webp 1600w" sizes="(max-width: 899px) 100vw, 46vw" width="1600" height="2000" alt="Karte: ÖV-Güteklassen in Wiedikon, Übersicht" loading=lazy><img src="images/oev2-1600.webp" srcset="images/oev2-800.webp 800w, images/oev2-1600.webp 1600w" sizes="(max-width: 899px) 100vw, 46vw" width="1600" height="2000" alt="ÖV-Güteklassen in Wiedikon, Ausschnitt West" loading=lazy><img src="images/oev3-1600.webp" srcset="images/oev3-800.webp 800w, images/oev3-1600.webp 1600w" sizes="(max-width: 899px) 100vw, 46vw" width="1600" height="2000" alt="ÖV-Güteklassen in Wiedikon, Ausschnitt Ost" loading=lazy><img src="images/oev4-1600.webp" srcset="images/oev4-800.webp 800w, images/oev4-1600.webp 1600w" sizes="(max-width: 899px) 100vw, 46vw" width="1600" height="2000" alt="ÖV-Güteklassen in der ganzen Stadt Zürich" loading=lazy></div>
+  <div class="ctrl"><button data-d="-1" aria-label="Vorheriges Bild"><svg viewBox="0 0 24 24"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button><button data-d="1" aria-label="Nächstes Bild"><svg viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button></div>
+  <button class="close" aria-label="Karte schliessen"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <div class="text">
+    <div class="fig" aria-hidden="true"><span>C</span></div>
+    <div class="cols">
+      <p class="cap"><span class="sr">C </span>ist die Güteklasse mitten in der Binzallee</p>
+      <div><h2 id="t-oev">ÖV-Güteklassen in Wiedikon</h2>
+      <div class="body"><p>Freie Fahrt durchs ganze Quartier. Endet das dichte ÖV-Netz direkt vor der Binzallee?</p><p>Die Güteklassen des öffentlichen Verkehrs zeigen dir, wie schnell du Bus und Tram erreichst. Der Kanton Zürich berechnet diese Werte für jeden Standort. Er nutzt dafür den aktuellen Fahrplan der ZVV. Die Einteilung hängt von der Art der Haltestelle, dem Takt und deinem Fussweg ab. Auf dieser Karte leuchten die Gebiete im Kreis 3 in verschiedenen Farben. Blau markiert die Klasse A für einen sehr guten Zugang. Grün steht für B, Gelb für C, Orange für D und Rot für die Stufe E mit kaum Angebot.</p><p>Die dicht bewohnten Strassen in Wiedikon schneiden stark ab. Fast das ganze Quartier strahlt in Blau oder Grün. Du verlässt deine Wohnung und stehst oft direkt an der nächsten Station. Die Karte offenbart aber eine kleine Lücke. Mitten in der Binzallee sinkt der Wert auf ein gelbes C. Wer dort unterwegs ist, läuft spürbar weiter bis zum nächsten Anschluss. Das fällt in einem Quartier mit so vielen Haltestellen direkt auf.</p></div></div>
     </div>
-</article>
-
-<!-- Projekt 4 -->
-<article class="project">
-    <div class="carousel">
-        <div class="carousel-track">
-            <img src="images/hochhaeuser1.png" alt="Hochhäuser Slide 1" loading="lazy">
-            <img src="images/hochhaeuser2.png" alt="Hochhäuser Slide 2" loading="lazy">
-            <img src="images/hochhaeuser3.png" alt="Hochhäuser Slide 3" loading="lazy">
-            <img src="images/hochhaeuser4.png" alt="Hochhäuser Slide 4" loading="lazy">
-        </div>
-        <button class="carousel-btn prev" aria-label="Vorheriges Bild">❮</button>
-        <button class="carousel-btn next" aria-label="Nächstes Bild">❯</button>
-        <div class="carousel-dots">
-            <span class="dot active"></span>
-            <span class="dot"></span>
-            <span class="dot"></span>
-            <span class="dot"></span>
-        </div>
+    <dl><dt>Methodik</dt><dd>QGIS, Adobe InDesign</dd><dt>Daten</dt><dd>ÖV-Güteklassen, Open Data Stadt Zürich, Stand: 2024</dd><dt>Karte</dt><dd>© OpenStreetMap</dd><dt>Bild</dt><dd>Tages Anzeiger</dd></dl>
+  </div>
+</section>
+</main>
+<footer class="snap" id="schluss">
+  <div class="foot">
+    <div class="logo disp">karte.usem.drue</div>
+    <div class="info">
+      <div><h3>Impressum</h3><p>Diese Website ist ein digitales Portfolio für raumbezogene, kartografische Arbeiten.</p></div>
+      <div><h3>Kontakt</h3><p>Max Schneider, Zürich</p></div>
+      <div><h3>Netzwerk</h3><a href="https://www.instagram.com/karte.usem.drue/">Instagram</a><a href="https://www.linkedin.com/in/max-schneider-598aa2255/">LinkedIn</a><a href="https://github.com/gmaxschneider-dot/karte.usem.drue">GitHub</a></div>
     </div>
-    <div class="project-info">
-        <h2>Hochhäuser in Wiedikon</h2>
-        <p class="methodology">Methodik: QGIS, Adobe InDesign</p>
-
-<p>Wiedikon wächst in den Himmel. Nötige Verdichtung oder ein weiterer Push für die Gentrifizierung?</p>
-<td>&nbsp;</td>
-<p>Sobald ein Gebäude die 25-Meter-Marke erreicht, gilt es gemäss dem Zürcher Planungs- und Baugesetz (PBG) offiziell als Hochhaus. Auf dieser Karte sind genau diese Bauten im Kreis 3 markiert. Klassische Kirchtürme, die diese Höhe oft problemlos erreichen, wurden dabei bewusst weggelassen.</p>
-<p>Raumplanerisch gesehen haben solche Projekte einen klaren Nutzen: Sie treiben die Verdichtung nach innen voran und schaffen dringend benötigten Raum in einer Stadt, die ohnehin unter akuter Wohnungsnot leidet. Doch die Sache hat einen Haken. Die wuchtigen Bauten werfen nicht nur lange Schatten auf die angrenzenden Strassen und verändern das gewohnte Quartierbild, sie befeuern auch die Gentrifizierung in Zürich. Das führt oft dazu, dass die alteingesessene Quartierbevölkerung verdrängt wird und Platz für wohlhabendere Schichten machen muss.</p>
-<td>&nbsp;</td>
-<p><strong>Datenquelle:</strong> Hochhäuser, Open Data Stadt Zürich, Stand: 2026</p>
-<p><strong>Kartenbasis:</strong> © OpenStreetMap</p>
-<p><strong>Bild:</strong> Loeliger Strub Architektur</p>
-    </div>
-</article>
-
-<!-- Projekt 5 -->
-<article class="project">
-    <div class="carousel">
-        <div class="carousel-track">
-            <img src="images/oev1.png" alt="ÖV Güteklassen Slide 1" loading="lazy">
-            <img src="images/oev2.png" alt="ÖV Güteklassen Slide 2" loading="lazy">
-            <img src="images/oev3.png" alt="ÖV Güteklassen Slide 3" loading="lazy">
-            <img src="images/oev4.png" alt="ÖV Güteklassen Slide 4" loading="lazy">
-        </div>
-        <button class="carousel-btn prev" aria-label="Vorheriges Bild">❮</button>
-        <button class="carousel-btn next" aria-label="Nächstes Bild">❯</button>
-        <div class="carousel-dots">
-            <span class="dot active"></span>
-            <span class="dot"></span>
-            <span class="dot"></span>
-            <span class="dot"></span>
-        </div>
-    </div>
-    <div class="project-info">
-        <h2>ÖV-Güteklassen in Wiedikon</h2>
-        <p class="methodology">Methodik: QGIS, Adobe InDesign</p>
-        
-<p>Freie Fahrt durchs ganze Quartier. Endet das dichte ÖV-Netz direkt vor der Binzallee?</p>
-<td>&nbsp;</td>
-<p>Die Güteklassen des öffentlichen Verkehrs zeigen dir, wie schnell du Bus und Tram erreichst. Der Kanton Zürich berechnet diese Werte für jeden Standort. Er nutzt dafür den aktuellen Fahrplan der ZVV. Die Einteilung hängt von der Art der Haltestelle, dem Takt und deinem Fussweg ab.
-Auf dieser Karte leuchten die Gebiete im Kreis 3 in verschiedenen Farben. Blau markiert die Klasse A für einen sehr guten Zugang. Grün steht für B, Gelb für C, Orange für D und Rot für die Stufe E mit kaum Angebot. </p>
-<p>Die dicht bewohnten Strassen in Wiedikon schneiden stark ab. Fast das ganze Quartier strahlt in Blau oder Grün. Du verlässt deine Wohnung und stehst oft direkt an der nächsten Station.
-Die Karte offenbart aber eine kleine Lücke. Mitten in der Binzallee sinkt der Wert auf ein gelbes C. Wer dort unterwegs ist, läuft spürbar weiter bis zum nächsten Anschluss. Das fällt in einem Quartier mit so vielen Haltestellen direkt auf. </p>
-<td>&nbsp;</td>
-<p><strong>Datenquelle:</strong> ÖV-Güteklassen, Open Data Stadt Zürich, Stand: 2024</p>
-<p><strong>Kartenbasis:</strong> © OpenStreetMap</p>
-<p><strong>Bild:</strong> Tages Anzeiger</p>
-    </div>
-</article>
-    </main>
-
-    <footer class="site-footer">
-        <div class="footer-grid">
-            <div>
-                <h2>Impressum</h2>
-                <p>Diese Website ist ein digitales Portfolio für raumbezogene, kartografische Arbeiten. Sie folgt dem Anspruch eines klaren, reduzierten, architektonischen Aufbaus.</p>
-            </div>
-            <div>
-                <h3>Kontakt</h3>
-                <div class="imprint-field">
-                    <span>Max Schneider</span>
-                    <div></div>
-                </div>
-                <div class="imprint-field">
-                    <div></div>
-                </div>
-            </div>
-            <div>
-                <h3>Netzwerk</h3>
-                <ul>
-                    <li><a href="https://www.instagram.com/karte.usem.drue/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-                    <li><a href="https://github.com/gmaxschneider-dot/karte.usem.drue" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-                </ul>
-            </div>
-        </div>
-    </footer>
-
-    <script src="script.js"></script>
+  </div>
+</footer>
+<script src="script.js"></script>
 </body>
 </html>
