@@ -13,3 +13,5 @@ Gebaut mit HTML, CSS und JavaScript, ohne Abhängigkeiten.
 * `fonts/`: Big Shoulders Display, frei lizenziert (siehe `OFL.txt`)
 
 Das Intro läuft einmal pro Tab. Mit `#intro` am Ende der Adresse wird es immer gezeigt.
+
+Nach Änderungen an `style.css` oder `script.js` in `index.html` die Nummer hinter `?v=` erhöhen, sonst zeigen Browser bis zu zehn Minuten oder länger die alte Fassung.
