@@ -41,7 +41,7 @@ $$('.map').forEach(m=>{
       p.style.transform='';b.forEach(e=>e.style.transform='');m.removeAttribute('role');m.removeAttribute('aria-modal');
       m.classList.add('closing');setTimeout(()=>m.classList.remove('closing'),800);
     }
-    m.classList.toggle('open',on);txt.inert=on;rest.forEach(s=>s.inert=on);
+    m.classList.toggle('open',on);root.classList.toggle('pop',on);txt.inert=on;rest.forEach(s=>s.inert=on);
     (on?x:p).focus({preventScroll:true});
   };
   p.onclick=()=>m.toggle(!m.classList.contains('open'));
@@ -58,15 +58,16 @@ const maxY=()=>root.scrollHeight-innerHeight;
 const stops=()=>$$('.snap').map(e=>Math.min(e.offsetParent===document.body||!e.offsetParent?e.offsetTop:e.offsetTop+e.offsetParent.offsetTop,maxY()));
 const near=()=>{const s=stops();return s.reduce((a,v,i)=>Math.abs(v-scrollY)<Math.abs(s[a]-scrollY)?i:a,0)};
 const opened=()=>document.querySelector('.map.open');
-let busy=false,lastT=0,lastD=0;
-function go(i){
+let busy=false,run=0,lastT=0,lastD=0;
+function go(i,D=900){
   const s=stops();i=Math.max(0,Math.min(s.length-1,i));const a=scrollY,z=s[i];
   if(busy||Math.abs(z-a)<1)return;
   if(calm){scrollTo(0,z);return}
-  busy=true;const t0=performance.now(),D=900;
-  (function f(t){const k=Math.min(1,Math.max(0,(t-t0)/D));scrollTo(0,a+(z-a)*ease(k));k<1?requestAnimationFrame(f):busy=false})(t0);
+  busy=true;const t0=performance.now(),my=++run;
+  (function f(t){if(my!==run)return;const k=Math.min(1,Math.max(0,(t-t0)/D));scrollTo(0,a+(z-a)*ease(k));k<1?requestAnimationFrame(f):busy=false})(t0);
 }
 addEventListener('wheel',e=>{
+  if(menuOn()){if(!e.ctrlKey&&!inMenu(e))e.preventDefault();return}
   if(opened()){if(Math.abs(e.deltaX)<=Math.abs(e.deltaY)&&!e.ctrlKey)e.preventDefault();return}
   if(!stage.matches||e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
   e.preventDefault();
@@ -77,6 +78,13 @@ addEventListener('wheel',e=>{
 },{passive:false});
 addEventListener('keydown',e=>{
   if(e.metaKey||e.ctrlKey||e.altKey||root.classList.contains('intro'))return;
+  if(menuOn()){
+    if(e.key==='Escape'){menu(false);burger.focus();return}
+    const d={ArrowDown:1,ArrowUp:-1}[e.key],n=links.length,i=links.indexOf(document.activeElement);
+    if(d)links[i<0?(d>0?0:n-1):(i+d+n)%n].focus();
+    if(d||/^(Page|Home|End)/.test(e.key)||(e.key===' '&&e.target!==burger))e.preventDefault();
+    return;
+  }
   const o=opened(),m=o||$$('.snap')[near()];
   if(e.key==='Escape'&&o){o.toggle(false);return}
   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){if(m.slide){e.preventDefault();m.slide(e.key==='ArrowRight'?1:-1)}return}
@@ -86,6 +94,40 @@ addEventListener('keydown',e=>{
   const d={ArrowDown:1,PageDown:1,ArrowUp:-1,PageUp:-1}[e.key]||(e.key===' '&&!onBtn?(e.shiftKey?-1:1):0);
   if(d){e.preventDefault();go(near()+d)}
 });
+/* Menü */
+const burger=document.querySelector('.burger'),nav=document.querySelector('.menu'),links=$$('a',nav),first=document.querySelector('.map');
+const menuOn=()=>root.classList.contains('nav-open');
+/* Nur eine Liste, die länger ist als der Bildschirm, darf scrollen */
+const inMenu=e=>nav.contains(e.target)&&nav.scrollHeight>nav.clientHeight;
+let menuT;
+function menu(on,then){
+  if(on===menuOn())return;
+  clearTimeout(menuT);run++;busy=false; /* laufende Fahrt anhalten */
+  if(on){
+    const id=$$('.snap')[near()].id;
+    links.forEach(a=>a.hash==='#'+id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+    $$('.plate img:first-child').forEach(i=>i.loading='eager'); /* Ziel ist beim Sprung schon da */
+  }else if(!calm){busy=true;menuT=setTimeout(()=>{busy=false;root.classList.remove('quick');then?then():stage.matches&&go(near())},then?400:800)}
+  root.classList.toggle('quick',!!then);
+  root.classList.toggle('nav-open',on);
+  burger.setAttribute('aria-expanded',on);burger.setAttribute('aria-label',on?'Menü schliessen':'Menü');
+  $$('main,footer').forEach(e=>e.inert=on);
+  if(calm&&then)then();
+}
+/* Sprung: zuerst schliesst das Menü, dann fährt die Seite schnell zur Karte */
+const jump=m=>menu(false,()=>{go($$('.snap').indexOf(m),650);m.querySelector('.plate').focus({preventScroll:true})});
+burger.onclick=()=>menu(!menuOn());
+nav.addEventListener('click',e=>{
+  const a=e.target.closest('a');
+  if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;
+  e.preventDefault();jump(document.querySelector(a.hash));
+});
+/* Klick auf den sichtbaren Rest der Seite schliesst */
+document.addEventListener('click',e=>{if(menuOn()&&!nav.contains(e.target)&&!burger.contains(e.target))menu(false)});
+document.addEventListener('touchmove',e=>{if(menuOn()&&e.touches.length<2&&!inMenu(e))e.preventDefault()},{passive:false});
+/* Sichtbar, sobald die erste Karte oben ankommt */
+const past=()=>root.classList.toggle('past',menuOn()||first.getBoundingClientRect().top<84);
+addEventListener('scroll',past,{passive:true});
 document.querySelector('.go').onclick=e=>{e.preventDefault();stage.matches?go(1):document.getElementById('kirschblueten').scrollIntoView({behavior:calm?'auto':'smooth'})};
 let rt;addEventListener('resize',()=>{const o=opened();if(o)o.toggle(false);const i=near();clearTimeout(rt);rt=setTimeout(()=>{fit();if(stage.matches)scrollTo(0,stops()[i])},120)});
 
@@ -115,5 +157,5 @@ async function intro(){
   root.classList.remove('intro');try{sessionStorage.setItem('intro','1')}catch(e){}
 }
 const ready=Promise.race([document.fonts.load('900 100px "Big Shoulders Display"').then(()=>document.fonts.ready),new Promise(r=>setTimeout(r,1500))]);
-ready.then(()=>{fit();par();intro()});
+ready.then(()=>{fit();par();past();intro()});
 document.fonts.addEventListener('loadingdone',fit);
