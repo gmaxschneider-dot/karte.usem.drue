@@ -2,6 +2,7 @@
 <html lang="de-CH">
 <head>
 <meta charset="utf-8">
+<script>if(location.protocol==='http:'&&/(^|\.)karte-usem-drue\.ch$/.test(location.hostname))location.replace('https:'+location.href.slice(5))</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>karte.usem.drue | Urbane Analysen & Karten aus Zürich Wiedikon</title>
 <meta name="description" content="Karten aus Zürich Wiedikon von Max Schneider: Kirschblüten, Notwasserbrunnen, Tempo 30, Hochhäuser und ÖV-Güteklassen, gezeichnet aus offenen Daten der Stadt Zürich.">
@@ -17,25 +18,26 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f8f7f5">
 <script>
-/* Intro einmal pro Besuch. index.html#intro zeigt es immer. */
+/* Intro einmal pro Besuch, nicht bei Direktlinks auf eine Karte. index.html#intro zeigt es immer. */
 (function(){var h=document.documentElement,seen;try{seen=sessionStorage.getItem('intro')}catch(e){}
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-if(!seen||location.hash==='#intro')h.classList.add('intro','big')})()
+if(location.hash==='#intro'||(!seen&&!location.hash))h.classList.add('intro','big')})()
 </script>
 <link rel="icon" href="favicon.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/big-shoulders-900.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <button class="burger" aria-label="Menü" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
-<nav class="menu" id="menu" aria-label="Karten">
+<nav class="menu" id="menu" aria-label="Karten und Impressum">
   <ul class="disp">
     <li><a href="#kirschblueten">Kirschblüten</a></li>
     <li><a href="#notwasser">Notwasserbrunnen</a></li>
     <li><a href="#tempo30">Tempo 30</a></li>
     <li><a href="#hochhaeuser">Hochhäuser</a></li>
     <li><a href="#oev">ÖV-Güteklassen</a></li>
+    <li class="legal"><a href="#impressum">Impressum</a></li>
   </ul>
 </nav>
 <main>
@@ -58,7 +60,7 @@ if(!seen||location.hash==='#intro')h.classList.add('intro','big')})()
     <div class="cols">
       <p class="cap"><span class="sr">877 </span>Prunus-Bäume stehen im Kreis 3</p>
       <div><h2 id="t-kirschblueten">Kirschblüten in Wiedikon</h2>
-      <div class="body"><p>Zürich blüht und Wiedikon ist mittendrin!</p><p>Jedes Jahr im März und April verwandelt die Gattung Prunus Strassen und Parks in rosa Blütenmeer. Im städtischen Baumkataster sind für den Kreis 3 insgesamt 877 Prunus-Bäume erfasst. Stadtweit sind es 6'797, damit stellt Wiedikon rund 13% aller Kirschbäume der Stadt.</p><p>Die Blütezeit der Japanischen Zierkirsche beginnt bereits ab März und gehört damit zu den frühesten Frühlingsboten im Strassenraum. Die Bäume stehen im öffentlichen Raum und werden von Grün Stadt Zürich gepflegt und regelmässig kontrolliert.</p></div></div>
+      <div class="body"><p>Zürich blüht und Wiedikon ist mittendrin!</p><p>Jedes Jahr im März und April verwandelt die Gattung Prunus Strassen und Parks in ein rosa Blütenmeer. Zur Gattung gehören neben Kirschen auch Pflaumen und Mandeln. Im städtischen Baumkataster sind für den Kreis 3 insgesamt 877 Prunus-Bäume erfasst. Stadtweit sind es 6'797, damit stellt Wiedikon rund 13% aller Prunus-Bäume der Stadt.</p><p>Die Blütezeit der Japanischen Zierkirsche beginnt bereits ab März und gehört damit zu den frühesten Frühlingsboten im Strassenraum. Die Bäume stehen im öffentlichen Raum und werden von Grün Stadt Zürich gepflegt und regelmässig kontrolliert.</p></div></div>
     </div>
     <dl><dt>Methodik</dt><dd>QGIS, Adobe InDesign</dd><dt>Datenbasis</dt><dd>Baumkataster, Open Data Stadt Zürich, Stand 2025</dd><dt>Kartenbasis</dt><dd>© OpenStreetMap</dd></dl>
   </div>
@@ -120,16 +122,17 @@ if(!seen||location.hash==='#intro')h.classList.add('intro','big')})()
   </div>
 </section>
 </main>
-<footer class="snap" id="schluss">
+<footer class="snap" id="impressum">
   <div class="foot">
     <div class="logo disp">karte.usem.drue</div>
     <div class="info">
-      <div><h3>Impressum</h3><p>Diese Website ist ein digitales Portfolio für raumbezogene, kartografische Arbeiten.</p></div>
-      <div><h3>Kontakt</h3><p>Max Schneider, Zürich</p></div>
+      <div><h3 tabindex="-1">Impressum</h3><p>Diese Website ist ein digitales Portfolio für raumbezogene, kartografische Arbeiten.</p><p>Verantwortlich für Inhalt, Karten und Gestaltung:<br>Max Schneider, Zürich</p><a href="mailto:g.max.schneider@gmail.com">g.max.schneider@gmail.com</a></div>
+      <div><h3>Datenschutz</h3><p>Diese Website verwendet keine Cookies und kein Tracking. Sie liegt bei GitHub Pages (GitHub Inc., USA). GitHub kann beim Aufruf technische Daten wie die IP-Adresse zur Sicherheit speichern, auch in den USA. Ob das Intro schon lief, merkt sich nur dein Browser.</p><p>Wenn du mir schreibst, verwende ich deine Angaben nur für die Antwort. Du kannst jederzeit Auskunft oder Löschung verlangen.</p></div>
+      <div><h3>Rechte</h3><p>Karten und Texte © Max Schneider. Kartenbasis © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL). Datenquellen und Bildnachweise stehen bei der jeweiligen Karte.</p></div>
       <div><h3>Netzwerk</h3><a href="https://www.instagram.com/karte.usem.drue/">Instagram</a><a href="https://www.linkedin.com/in/max-schneider-598aa2255/">LinkedIn</a><a href="https://github.com/gmaxschneider-dot/karte.usem.drue">GitHub</a></div>
     </div>
   </div>
 </footer>
-<script src="script.js?v=3"></script>
+<script src="script.js?v=4"></script>
 </body>
 </html>
