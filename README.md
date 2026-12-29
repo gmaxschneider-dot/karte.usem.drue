@@ -10,7 +10,7 @@ Gebaut mit HTML, CSS und JavaScript, ohne Abhängigkeiten.
 * `index.html`: alle Inhalte, eine `<section class="map">` pro Karte
 * `style.css`: Gestaltung, Farben und Schriften oben unter `:root`
 * `script.js`: Intro, Einrasten beim Scrollen, Bilderkarussell und Popup
-* `images/`: jedes Bild als WebP mit 800 und 1600 Pixel Breite (Seitenverhältnis 4:5)
+* `images/`: jedes Bild als WebP mit 800, 1200 und 1600 Pixel Breite (Seitenverhältnis 4:5)
 * `fonts/`: Big Shoulders Display, frei lizenziert (siehe `OFL.txt`)
 
 

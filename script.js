@@ -18,18 +18,38 @@ function fit(){
   logo.style.width='';logo.style.fontSize=(100*room/w)+'px';
 }
 
+/* Zurück-Geste auf dem Handy: ein Eintrag im Verlauf, damit sie zuerst Karte oder Menü schliesst */
+const phone=matchMedia('(max-width:899px),(pointer:coarse) and (max-height:500px)');
+const layered=()=>!!(history.state&&history.state.layer);
+const layer=()=>{if(phone.matches&&!layered())history.pushState({layer:1},'')};
+const unlayer=()=>{if(layered())history.back()};
+if(layered())history.replaceState(null,'');
+addEventListener('popstate',()=>{if(layered())return;const o=opened();if(o)o.toggle(false);if(menuOn())menu(false)});
+
 /* Bilderkarussell */
 $$('.map').forEach(m=>{
   const p=m.querySelector('.plate'),b=$$('.ctrl button',m);
   const idx=()=>Math.round(p.scrollLeft/p.clientWidth);
   const sync=()=>{b[0].disabled=idx()<=0;b[1].disabled=idx()>=3};
-  m.slide=d=>p.scrollTo({left:Math.max(0,Math.min(3,idx()+d))*p.clientWidth,behavior:calm?'auto':'smooth'});
+  m.slide=d=>{p.scrollTo({left:Math.max(0,Math.min(3,idx()+d))*p.clientWidth,behavior:calm||zoom?'instant':'smooth'});if(zoom){sync();show()}};
   b.forEach(x=>x.onclick=()=>m.slide(+x.dataset.d));
   /* Popup */
   const txt=m.querySelector('.text'),x=m.querySelector('.close'),rest=$$('.snap').filter(s=>s!==m);
-  m.toggle=on=>{
+  /* Handy: vergrösserte Karte in eigener Ebene, at = angetippte Stelle als Anteil */
+  let zoom=null;
+  const show=()=>{
+    const i=$$('img',p)[idx()],z=zoom.firstChild;z.alt=i.alt;z.src=i.currentSrc||i.src;
+    const big=new Image();big.onload=()=>{if(zoom&&$$('img',p)[idx()]===i)z.src=big.src};big.src=i.src;
+  };
+  const enlarge=at=>{
+    zoom=document.createElement('div');zoom.className='zoom';zoom.tabIndex=0;zoom.setAttribute('role','group');zoom.setAttribute('aria-label','Vergrösserte Karte, verschiebbar');
+    zoom.append(new Image());m.append(zoom);m.classList.add('zoomed');show();
+    zoom.scrollTo(at[0]*zoom.scrollWidth-zoom.clientWidth/2,at[1]*zoom.scrollHeight-zoom.clientHeight/2);
+  };
+  m.toggle=(on,at=[.5,.5])=>{
     if(on===m.classList.contains('open')||busy)return;
-    if(on){
+    if(on&&phone.matches){enlarge(at);m.setAttribute('role','dialog');m.setAttribute('aria-modal','true')}
+    else if(on){
       const r=p.getBoundingClientRect(),W=root.clientWidth,H=innerHeight,s=Math.min((H-32)/r.height,W/r.width);
       const w=r.width*s,h=r.height*s,L=(W-w)/2,T=(H-h)/2,side=L>=64;
       p.style.transform=`translate(${L-r.left}px,${T-r.top}px) scale(${s})`;
@@ -37,18 +57,20 @@ $$('.map').forEach(m=>{
         const cx=side?(i?L+w+36:L-36):W/2+(i?36:-36),cy=side?H/2:Math.min(H-28,T+h+36);
         e.style.transform=`translate(${cx-q.left-22}px,${cy-q.top-22}px)`});
       m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
-    }else{
+    }else if(zoom){zoom.remove();zoom=null;m.classList.remove('zoomed');m.removeAttribute('role');m.removeAttribute('aria-modal')}
+    else{
       p.style.transform='';b.forEach(e=>e.style.transform='');m.removeAttribute('role');m.removeAttribute('aria-modal');
       m.classList.add('closing');setTimeout(()=>m.classList.remove('closing'),800);
     }
     m.classList.toggle('open',on);root.classList.toggle('pop',on);txt.inert=on;rest.forEach(s=>s.inert=on);
     (on?x:p).focus({preventScroll:true});
+    on?layer():unlayer();
   };
-  p.onclick=()=>m.toggle(!m.classList.contains('open'));
+  p.onclick=e=>{const r=p.getBoundingClientRect();m.toggle(!m.classList.contains('open'),e?[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]:undefined)};
   p.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();p.onclick()}};
   x.onclick=()=>m.toggle(false);
   m.addEventListener('click',e=>{if(e.target===m)m.toggle(false)});
-  m.addEventListener('touchmove',e=>{if(m.classList.contains('open')&&!p.contains(e.target))e.preventDefault()},{passive:false});
+  m.addEventListener('touchmove',e=>{if(m.classList.contains('open')&&!p.contains(e.target)&&!(zoom&&zoom.contains(e.target))&&e.touches.length<2)e.preventDefault()},{passive:false});
   p.addEventListener('scroll',sync,{passive:true});sync();
 });
 
@@ -70,7 +92,7 @@ function go(i,D=900,done){
 }
 addEventListener('wheel',e=>{
   if(menuOn()){if(!e.ctrlKey&&!inMenu(e))e.preventDefault();return}
-  if(opened()){if(Math.abs(e.deltaX)<=Math.abs(e.deltaY)&&!e.ctrlKey)e.preventDefault();return}
+  if(opened()){if(!e.target.closest('.zoom')&&Math.abs(e.deltaX)<=Math.abs(e.deltaY)&&!e.ctrlKey)e.preventDefault();return}
   if(!stage.matches||e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
   if(busy||root.classList.contains('intro')){e.preventDefault();lastT=performance.now();lastD=Math.abs(e.deltaY);peak=Math.max(peak,lastD);return}
   const now=performance.now(),d=Math.abs(e.deltaY),fresh=now-lastT>140||d>lastD*1.6+4; /* Nachlauf des Trackpads ignorieren */
@@ -136,9 +158,10 @@ function menu(on,then){
   burger.setAttribute('aria-expanded',on);burger.setAttribute('aria-label',on?'Menü schliessen':'Menü');
   $$('main,footer').forEach(e=>e.inert=on);
   if(calm&&then)then();
+  if(on)layer();else if(!then)unlayer();
 }
 /* Sprung: zuerst schliesst das Menü, dann fährt die Seite schnell zur Karte */
-const mark=h=>{if(location.hash!==h)history.pushState(null,'',h)}; /* Adresse zum Teilen und für die Zurück-Taste */
+const mark=h=>{if(layered())history.replaceState(null,'',h);else if(location.hash!==h)history.pushState(null,'',h)}; /* Adresse zum Teilen und für die Zurück-Taste */
 const jump=m=>menu(false,()=>{mark('#'+m.id);go($$('.snap').indexOf(m),650,()=>requestAnimationFrame(()=>root.classList.remove('down')));m.querySelector('.plate,h3').focus({preventScroll:true})});
 burger.onclick=()=>menu(!menuOn());
 nav.addEventListener('click',e=>{
@@ -155,7 +178,7 @@ const past=()=>{root.classList.toggle('past',menuOn()||first.getBoundingClientRe
   if(Math.abs(scrollY-lastY)>6){root.classList.toggle('down',scrollY>lastY);lastY=scrollY}};
 addEventListener('scroll',past,{passive:true});
 document.querySelector('.go').onclick=e=>{e.preventDefault();mark('#kirschblueten');stage.matches?go(1):document.getElementById('kirschblueten').scrollIntoView({behavior:calm?'auto':'smooth'})};
-let rt;addEventListener('resize',()=>{const o=opened();if(o)o.toggle(false);clearTimeout(rt);rt=setTimeout(fit,120)});
+let rt;addEventListener('resize',()=>{const o=opened();if(o&&!o.classList.contains('zoomed'))o.toggle(false);clearTimeout(rt);rt=setTimeout(fit,120)});
 
 /* Parallax: Zahlen laufen beim Verlassen der Ansicht voraus (nie über den Text), der Schluss wird aufgedeckt */
 const figs=$$('.fig span'),foot=document.querySelector('.foot'),footer=document.querySelector('footer');
