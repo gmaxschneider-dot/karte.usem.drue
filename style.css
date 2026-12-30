@@ -60,21 +60,9 @@ main{position:relative;z-index:1;background:var(--paper)}
 .map.open{z-index:5;overflow:visible;touch-action:pan-x pinch-zoom}
 .map.closing{z-index:5;overflow:visible}
 .map.open::before{opacity:1;pointer-events:auto;cursor:zoom-out}
-.map.open .plate{z-index:2;cursor:zoom-out}.map.open .ctrl{z-index:2}
+.map.open .plate{z-index:2;cursor:zoom-out}.map.open .ctrl{z-index:2;pointer-events:none}.map.open .ctrl button{pointer-events:auto}
 .map.open .text{transform:translateX(100vw)}
 .map.open .close{opacity:1;visibility:visible}
-
-/* Handy: statt des Popups liegt die Karte 2,5-fach vergrössert über der ganzen Seite und lässt sich verschieben */
-.zoom{position:fixed;z-index:3;inset:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y pinch-zoom;scrollbar-width:none;background:var(--paper);isolation:isolate;animation:auf .2s}
-.zoom::-webkit-scrollbar{display:none}
-.zoom:focus-visible{outline-offset:-4px}
-.zoom img{display:block;width:max(100vw,min(100vw,80svh)*2.5);max-width:none;aspect-ratio:4/5;mix-blend-mode:multiply}
-@keyframes auf{from{opacity:0}}
-.map.zoomed :is(.plate,.text){transform:none}
-.map.zoomed .ctrl{position:fixed;z-index:4;left:50%;bottom:16px;width:92px;height:44px;margin:0 0 0 -46px;flex-direction:row;transition:none}
-.map.zoomed .close{z-index:4;top:10px;right:6px}
-.map.zoomed :is(.ctrl button,.close){background:var(--paper)}
-.map.zoomed .ctrl button:disabled{opacity:1}.map.zoomed .ctrl button:disabled svg{opacity:.2}
 @media(prefers-reduced-motion:reduce){.map::before,.plate,.ctrl button,.text,.close{transition:none}}
 .text{margin-left:20px;display:flex;flex-direction:column;min-width:0;max-width:720px}
 .fig{flex:1 1 0;min-height:88px;container-type:size;margin-bottom:24px}
